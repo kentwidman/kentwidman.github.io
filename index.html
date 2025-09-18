@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>More to come — Lava Lamp</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(ellipse at 20% 10%, rgba(255,120,120,0.08), transparent 8%),
+                  radial-gradient(ellipse at 80% 90%, rgba(120,120,255,0.06), transparent 8%),
+                  #0b0f1a;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      height:100vh;
+      overflow:hidden;
+    }
+
+    /* Scene */
+    .stage{
+      width:min(980px,92vw);
+      height:min(600px,80vh);
+      border-radius:24px;
+      position:relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 20px 60px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      padding:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* Lava lamp container */
+    .lamp-wrap{
+      width:320px;
+      height:560px;
+      border-radius:160px/280px; /* oval shape */
+      position:relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 2px solid rgba(255,255,255,0.06);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+
+    /* glass shine */
+    .lamp-wrap:before{
+      content:"";
+      position:absolute;
+      left:6%; top:6%;
+      width:28%; height:80%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+      transform: rotate(-12deg);
+      filter: blur(10px);
+      pointer-events:none;
+      mix-blend-mode: screen;
+    }
+
+    /* Base */
+    .base{
+      position:absolute;
+      bottom:-6%;
+      left:50%;
+      transform:translateX(-50%);
+      width:70%;
+      height:22%;
+      background: linear-gradient(180deg,#22263a,#0d1020);
+      border-radius:12px 12px 60px 60px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      z-index:10;
+    }
+
+    /* Gooey filter container */
+    .goo{position:relative;width:100%;height:100%;filter:contrast(120%)}
+
+    /* blobs */
+    .blob{
+      position:absolute;
+      border-radius:50%;
+      mix-blend-mode:screen;
+      opacity:0.95;
+      transform-origin:50% 50%;
+      will-change: transform, left, top;
+    }
+
+    /* each blob has a gradient and animation timing */
+    .b1{width:220px;height:220px;left:60px;top:120px;background: radial-gradient(circle at 30% 30%, #ff6a8c, #ff3d5e 40%, rgba(255,61,94,0.85) 60%); animation: drift1 9s ease-in-out infinite;}
+    .b2{width:150px;height:150px;left:120px;top:260px;background: radial-gradient(circle at 40% 40%, #ffd36a, #ffb84a 45%, rgba(255,184,74,0.9) 70%); animation: drift2 7.2s ease-in-out infinite;}
+    .b3{width:180px;height:180px;left:80px;top:340px;background: radial-gradient(circle at 30% 30%, #62e3ff, #2aa7ff 40%, rgba(42,167,255,0.9) 70%); animation: drift3 10s ease-in-out infinite;}
+    .b4{width:110px;height:110px;left:180px;top:70px;background: radial-gradient(circle at 30% 30%, #b48cff, #7c53ff 40%, rgba(124,83,255,0.9) 70%); animation: drift4 8.5s ease-in-out infinite;}
+
+    @keyframes drift1{
+      0%{transform:translate(0,0) scale(1)}
+      25%{transform:translate(18px,-22px) scale(0.96)}
+      50%{transform:translate(-8px,30px) scale(1.02)}
+      75%{transform:translate(-22px,-14px) scale(0.98)}
+      100%{transform:translate(0,0) scale(1)}
+    }
+    @keyframes drift2{
+      0%{transform:translate(0,0) scale(1)}
+      20%{transform:translate(-12px,18px) scale(1.04)}
+      50%{transform:translate(16px,-28px) scale(0.9)}
+      80%{transform:translate(6px,6px) scale(1.02)}
+      100%{transform:translate(0,0) scale(1)}
+    }
+    @keyframes drift3{
+      0%{transform:translate(0,0) scale(1)}
+      30%{transform:translate(30px,14px) scale(0.9)}
+      60%{transform:translate(-18px,-28px) scale(1.08)}
+      100%{transform:translate(0,0) scale(1)}
+    }
+    @keyframes drift4{
+      0%{transform:translate(0,0) scale(1)}
+      25%{transform:translate(-18px,8px) scale(1.06)}
+      50%{transform:translate(12px,-26px) scale(0.9)}
+      100%{transform:translate(0,0) scale(1)}
+    }
+
+    /* gooey SVG filter */
+    svg{position:absolute;width:0;height:0}
+
+    /* headline */
+    .copy{
+      position:absolute;
+      right:22px;
+      top:28px;
+      text-align:right;
+      z-index:20;
+      max-width:48%;
+    }
+    .copy h1{font-size:36px;letter-spacing:0.6px;margin-bottom:6px}
+    .copy p{opacity:0.86;font-size:16px}
+
+    /* centered "more to come" */
+    .coming{
+      position:absolute;
+      bottom:28px;
+      left:50%;
+      transform:translateX(-50%);
+      text-align:center;
+      z-index:21;
+      font-weight:600;
+      letter-spacing:1.2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-size:20px;
+      text-transform:uppercase;
+    }
+
+    /* small screens */
+    @media (max-width:720px){
+      .stage{flex-direction:column;padding:16px;height:88vh}
+      .lamp-wrap{width:62vw;height:58vh}
+      .copy{position:static;order:3;text-align:center;max-width:100%;margin-top:18px}
+      .coming{bottom:12px;font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="lamp-wrap" aria-hidden="true">
+      <!-- svg goo filter -->
+      <svg>
+        <defs>
+          <filter id="goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo"/>
+            <feBlend in="SourceGraphic" in2="goo" />
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="goo" style="filter:url(#goo);width:100%;height:100%;">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="blob b4"></div>
+      </div>
+
+      <div class="base" aria-hidden="true"></div>
+    </div>
+
+    <div class="copy">
+      <h1>Something cool is brewing</h1>
+      <p>We’re cooking up something shiny — more content, features, and vibes are on the way. Stay tuned.</p>
+    </div>
+
+    <div class="coming">More to come</div>
+  </div>
+
+  <!-- optional tiny JS to add a little interactivity: slow parallax on mouse move -->
+  <script>
+    (function(){
+      const stage = document.querySelector('.stage');
+      const lamp = document.querySelector('.lamp-wrap');
+      window.addEventListener('mousemove', (e)=>{
+        const cx = window.innerWidth/2;
+        const cy = window.innerHeight/2;
+        const dx = (e.clientX - cx)/cx;
+        const dy = (e.clientY - cy)/cy;
+        lamp.style.transform = `translate3d(${dx*6}px,${dy*6}px,0)`;
+      });
+
+      // reduce motion for users who prefer reduced motion
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(mq.matches){
+        document.querySelectorAll('.blob').forEach(b=>b.style.animationPlayState='paused');
+        window.removeEventListener('mousemove', ()=>{});
+      }
+    })();
+  </script>
+</body>
+</html>
